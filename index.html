@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深渊回响 3.5 · 永夜王座</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="camp.css">
+  <link rel="stylesheet" href="saves.css">
+  <link rel="stylesheet" href="awakening.css">
+  <script defer src="src/dungeon.js"></script>
+  <script defer src="src/depths.js"></script>
+  <script defer src="src/progression.js"></script>
+  <script defer src="src/awakening.js"></script>
+  <script defer src="src/combat.js"></script>
+  <script defer src="src/game.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/view.js"></script>
+  <script defer src="src/lab.js"></script>
+  <script defer src="src/camp.js"></script>
+  <script defer src="src/saves.js"></script>
+  <script defer src="src/archive.js"></script>
+  <script defer src="src/title.js"></script>
+  <script defer src="src/choices.js"></script>
+  <script defer src="src/ui.js"></script>
+</head>
+<body class="atTitle">
+  <section id="titleScreen" aria-label="主菜单">
+    <canvas id="kingdom" width="480" height="270" aria-hidden="true"></canvas>
+    <div id="titleMenu">
+      <div class="crest"><canvas data-art="crown"></canvas></div>
+      <h1>深渊回响</h1>
+      <div class="english">ECHOES OF THE ABYSS</div>
+      <div class="chapter">永 夜 王 座</div>
+      <div id="mainActions">
+        <button id="resumeRun"><canvas></canvas><span>继续冒险<small></small></span></button>
+        <button id="newRun"><canvas data-art="sword"></canvas>开始冒险</button>
+        <button id="loadRun"><canvas data-art="disk"></canvas>存档管理</button>
+        <button id="guide"><canvas data-art="bag"></canvas>冒险手册</button>
+      </div>
+    </div>
+    <small class="version">V 3.5　 ◆　永夜王座</small>
+    <button id="soundSwitch">音效 · 开</button>
+  </section>
+  <dialog id="selectRole" aria-labelledby="roleTitle">
+    <button class="close" aria-label="取消选择">×</button>
+    <small class="eyebrow">I　/　守夜者</small><h2 id="roleTitle">选择你的职业</h2>
+    <div id="roles"></div>
+    <div class="launch"><label>地图种子 <input id="roleSeed" type="number" min="0" max="999999" required></label>
+      <button id="shuffle">随机</button><button class="primary" id="enter">进入地牢　→</button></div>
+    <p id="roleNote"></p>
+  </dialog>
+  <dialog id="choice" aria-labelledby="choiceTitle">
+    <button class="close" aria-label="关闭">×</button>
+    <small id="choiceSub" class="eyebrow"></small><h2 id="choiceTitle"></h2>
+    <div id="choiceBody"></div>
+    <div class="choiceFoot"><span id="choiceStats"></span><button id="choiceSave">存档</button></div>
+  </dialog>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#65509d" d="M0 7h6v4h4v4h3v8h-3v-3H6v-3H3v-5H0zM32 7h-6v4h-4v4h-3v8h3v-3h4v-3h3v-5h3z"/>
+          <path fill="#bc8ffe" d="M1 7h5v2H1zm5 4h4v2H6zm25-4h-5v2h5zm-5 4h-4v2h4z"/>
+          <path fill="#e89a42" d="M15 1h2v8h-2zM7 6h3v2h12V6h3v5h-7v2h-4v-2H7z"/>
+          <path fill="#ffecac" d="M14 1h4v3h-4zm0 6h4v4h-4zM13 12h6v12h-2v4h-2v-4h-2z"/>
+          <path fill="#c37f40" d="M16 12h3v12h-2v5h-1z"/>
+          <path fill="#ffce72" d="M15 29h2v2h-2zM5 23h2v2H5zm20 0h2v2h-2z"/>
+        </svg>
+        <div><h1>深渊回响</h1><small>ECHOES OF THE ABYSS</small></div>
+      </div>
+      <nav>
+        <button id="bag"><canvas data-art="bag"></canvas>背包<kbd>B</kbd><i hidden></i></button>
+        <button id="tree"><canvas data-art="rune"></canvas>技能<kbd>K</kbd><b id="available"></b></button>
+        <button id="archive" title="冒险存档 (L)" aria-label="冒险存档"><canvas data-art="disk"></canvas><span>存档</span></button>
+        <button id="debug"><kbd>F1</kbd>算法视图</button>
+        <button id="help" title="玩法说明" aria-label="玩法说明"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>玩法</span></button>
+        <button id="audio" aria-pressed="true" title="音效" aria-label="音效"><svg viewBox="0 0 24 24"><path d="M3 9V15H7L12 20V4L7 9ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="slash" d="M2 2L22 22"/></svg></button>
+        <button id="reset" title="重新冒险" aria-label="重新冒险"><svg viewBox="0 0 24 24"><path d="M3 5V11H9M3 11A9 9 0 1 1 5 18"/></svg></button>
+      </nav>
+    </header>
+    <main>
+      <section class="frame field" aria-label="当前地牢">
+        <canvas id="scene" aria-label="地牢，使用方向键或点击地面移动"></canvas>
+        <div class="floorTag"><span id="floor"></span><i></i><b id="region"></b></div>
+        <div class="turnTag" id="turn"></div>
+        <div id="boss" hidden><span id="bossHp"></span><span id="bossName"></span></div>
+        <div id="warning" hidden></div>
+        <div id="toast" role="status"></div>
+        <button id="aimHint" hidden></button>
+        <div class="corners"></div>
+      </section>
+      <aside>
+        <section class="frame hero">
+          <div class="profile">
+            <canvas data-art="knight"></canvas>
+            <div><h2 id="roleName">守夜骑士</h2><span id="level"></span></div>
+            <span class="money"><canvas data-art="coin"></canvas><b id="gold"></b></span>
+          </div>
+          <div class="stat"><canvas data-art="heart"></canvas><div class="track"><div id="hp"></div><b id="hpText"></b></div></div>
+          <div class="stat"><canvas data-art="star"></canvas><div class="track"><div id="xp"></div><b id="xpText"></b></div></div>
+          <div class="gear">
+            <span><canvas data-art="sword"></canvas>攻击 <b id="power"></b></span>
+            <span><canvas data-art="shield"></canvas>护甲 <b id="armor"></b></span>
+            <button id="drink" title="饮用药剂，恢复 18 生命，消耗 1 回合"><canvas data-art="potion"></canvas><b id="potions"></b><kbd>Q</kbd></button>
+          </div>
+          <div id="hotbar"></div>
+          <div id="traits"><button id="relicBook"></button><button id="shoot">射击 R</button></div>
+        </section>
+        <section class="frame explore">
+          <div class="sectionTitle"><h2>探索地图</h2><span id="progress"></span></div>
+          <canvas id="map" aria-label="当前已探索区域"></canvas>
+          <div class="goal"><canvas id="objectiveIcon"></canvas><span id="objective"></span></div>
+        </section>
+        <section class="frame events">
+          <div class="sectionTitle"><h2>冒险日志</h2><span id="kills"></span></div>
+          <div id="log" role="log"></div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <span><kbd>W A S D</kbd> 移动</span>
+      <span><canvas data-art="sword"></canvas> 撞击敌人攻击</span>
+      <span><kbd>空格</kbd> 等待</span>
+      <span><kbd>Q</kbd> 饮用药剂</span>
+      <button id="terrainGuide" hidden>地形图例</button>
+      <span class="seed" id="seed"></span>
+    </footer>
+    <div class="mobile">
+      <button data-action="-1">←</button><button data-action="-42">↑</button><button data-action="42">↓</button><button data-action="1">→</button>
+      <button data-action="wait">等待</button><button data-action="drink">饮药</button>
+    </div>
+  </div>
+  <dialog id="camp" aria-label="冒险整备">
+    <div class="banner">
+      <canvas id="landscape" width="480" height="62" aria-hidden="true"></canvas>
+      <div><small id="campSub"></small><h2 id="campTitle"></h2></div>
+      <button class="close" aria-label="返回地牢">×</button>
+    </div>
+    <div id="campNav"></div>
+    <div id="campGrid">
+      <div id="loadout"></div>
+      <div id="campPanel"></div>
+    </div>
+    <div class="campFoot"><button id="campSave" aria-label="营地存档"><canvas data-art="disk"></canvas>存档</button><span id="feedback" role="status"></span><button id="leave" class="primary"></button></div>
+    <dialog id="confirmAction" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle"></h2><p id="confirmInfo"></p>
+      <div><button class="close">取消</button><button id="accept" class="primary">确认</button></div>
+    </dialog>
+  </dialog>
+  <dialog id="archives" aria-labelledby="archiveTitle">
+    <button class="close" aria-label="关闭存档">×</button>
+    <h2 id="archiveTitle"><canvas data-art="disk"></canvas>冒险存档</h2>
+    <p id="archiveHint" role="status"></p>
+    <div id="slots"></div>
+    <div id="fileTools">
+      <button id="exportSave">导出当前进度</button>
+      <button id="importSave">导入存档</button>
+      <input type="file" accept=".json,application/json" id="saveFile" hidden>
+    </div>
+    <small>存档保存在本机浏览器。换设备、移动游戏或清理浏览器数据前，请先导出备份。</small>
+    <dialog id="saveConfirm" aria-labelledby="saveTitle">
+      <h2 id="saveTitle"></h2>
+      <p id="saveDetails"></p>
+      <div><button class="close">取消</button><button class="primary" id="saveAccept">确认</button></div>
+    </dialog>
+  </dialog>
+  <dialog id="modal" aria-labelledby="heading">
+    <button class="close" aria-label="关闭">×</button>
+    <h2 id="heading"></h2>
+    <div id="body"></div>
+  </dialog>
+  <dialog id="lab" aria-label="算法视图">
+    <button class="close" aria-label="关闭">×</button>
+    <div class="tabs"><button id="paths">追击寻路</button><button id="layout">地牢生成</button></div>
+    <p id="labCaption"></p>
+    <div id="compare"></div>
+    <canvas id="graph" width="630" height="450" aria-label="算法回放地图"></canvas>
+    <div id="legend"></div>
+    <div class="playback">
+      <button id="play">播放</button><button id="step">单步</button>
+      <input id="slider" aria-label="回放进度" type="range" min="0" value="0"><output id="position"></output>
+    </div>
+  </dialog>
+</body>
+</html>

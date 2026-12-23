@@ -1,0 +1,171 @@
+[hidden]{display:none!important}
+#bag,#tree {position:relative}
+#bag canvas,#tree canvas,#hotbar canvas{width:22px}
+#bag i{position:absolute;top:-4px;right:-3px;background:#ffcb6c;box-shadow:0 0 8px #ffa83f;width:9px;height:9px;border-radius:50%}
+#available{background:#7751ac;color:white;font: bold 13px/20px Consolas,monospace;border-radius:4px;min-width:19px}
+#hotbar{display:flex;gap:6px;margin-top:9px}
+#hotbar button{flex:1;font-size:13px;min-height:35px;padding:4px;gap:5px}
+#hotbar .vacant{color:#bfb4cf;border:1px dashed #554965;background:#151328;box-shadow:none}
+#hotbar button:disabled{color:#b4a2ca;cursor:default}
+#hotbar button:disabled canvas{filter:grayscale(.8)}
+#aimHint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;font-size:14px;background:#171326ee;border-color:#bb854f;color:var(--gold)}
+#camp {--lav:#cfa9ff;--soft:#bab2cf;--edge:#433a56;color:#f2e8fc;width:min(99vw,990px);padding:5px;background:#151325;max-height:96dvh;scrollbar-width:thin}
+#camp[open]{display:flex;flex-direction:column;animation:arrive .18s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+#camp button:disabled{cursor:default;transform:none}
+@media(min-width:731px) and (max-height:805px){
+  #camp .banner{height:85px}
+  #camp #campNav,#camp .campFoot{padding-block:8px}
+  #camp .node{min-height:118px;padding-block:6px}
+  #camp .branches .node{min-height:123px}
+}
+#camp button:disabled:not(.node){color:#b4acc9;background:#211e31;border-color:#453b52;box-shadow:none}
+#camp h2{margin:0}
+#camp .close{z-index:2}
+.banner{position:relative;flex:none;height:clamp(85px,14dvh,124px);display:flex;align-items:center;padding-left:32px;isolation:isolate;border-bottom:1px solid #785340}
+#landscape,.banner:before{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+.banner:before{content:"";background:linear-gradient(90deg,#100d1dfa 0%,#100d1dc9 23%,transparent 58%);z-index:-1}
+.banner small{font-size:13px;letter-spacing:2px;color:#f1d2ad}
+#camp .banner h2{font:bold 32px "STZhongsong","Songti SC",serif;letter-spacing:5px;text-shadow:0 2px #603837;margin-top:6px}
+#campNav,.campFoot,.line,.portrait,.funds,.kit>div,.merch,.empty,#campNav>div,.line>div,#confirmAction>div{display:flex;align-items:center;gap:10px}
+#campNav,.campFoot,.line{justify-content:space-between}
+#campNav,.campFoot{background:#211d32;padding:12px 20px;flex:none}
+#campNav{border-bottom:1px solid var(--edge)}
+.funds{color:var(--gold);font-size:15px}
+.funds canvas{width:20px}
+.funds b:last-child{color:var(--lav)}
+.funds canvas:nth-child(3){margin-left:12px}
+.campFoot{border-top:1px solid var(--edge)}
+#feedback{font-size:14px;color:#ddd0e9}
+#leave{white-space:nowrap}
+#campGrid{display:grid;grid-template-columns:240px 1fr;min-height:0}
+#loadout{padding:20px 16px;border-right:1px solid var(--edge);background:linear-gradient(#1c192c,#141322);overflow:auto}
+.portrait>canvas{width:62px;padding:4px;background:#110f1c;border:1px solid #685579}
+#loadout h2{font-size:19px}
+.portrait b{font:bold 15px/22px Consolas;color:var(--gold)}
+.vital{background:#0a0816;position:relative;height:20px;margin:14px 0;font:bold 13px/20px Consolas;text-align:center}
+.vital div{background:#c94360;box-shadow:inset 0 2px #fff4,inset 0 -3px #0002;position:absolute;height:100%}
+.vital b{position:relative;text-shadow:1px 1px #481524}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;color:var(--soft);margin-bottom:22px}
+.numbers b{color:#fff3db;font: bold 17px Consolas;margin-left:6px}
+.kit>div{margin-top:7px;border:1px solid var(--edge);padding:9px;background:#12101f}
+.kit b,.node small,.desc small{display:block}
+.kit canvas,.merch canvas,.node canvas,.empty canvas{width:42px;height:42px;background:#0e0d1c;border:1px solid #4d415f;padding:6px;flex:none}
+.kit canvas{border:0;background:#26213a}
+.kit small,.line small,.desc small{color:var(--soft);font-size:13px}
+.kit b{font-size:14px}
+#campPanel{padding:16px 18px;overflow:auto;min-width:0;scrollbar-color:#756284 #1b1829;scrollbar-width:thin;min-height:min(404px,51dvh)}
+.line b,.line h3{color:#f9da9f}
+.line button,.merch button{font-size:14px;min-height:34px;padding:5px 12px}
+#camp h3{font-size:15px;margin:13px 0 7px;color:#dbbf91;letter-spacing:2px}
+.empty{border:1px dashed #453956;color:#aaa1c1;padding:10px 15px;font-size:14px}
+.empty canvas{opacity:.5}
+.merch{margin-top:7px;border:1px solid #403854;padding:10px 12px;gap:13px;background:linear-gradient(115deg,#242039,#1c192b);border-radius:4px}
+.worn{border-color:#97713d;background:linear-gradient(115deg,#302431,#1c192b)}
+.desc{flex:1}
+.desc p{margin:3px 0;font-size:14px;line-height:1.45}
+.desc em,.node em{font: 13px "Microsoft YaHei",sans-serif;color:var(--gold);margin-left:9px}
+.rare{color:var(--lav)}
+#camp button:focus-visible {outline:2px solid #f3c673;outline-offset:2px}
+@media(min-width:800px){
+ .services{display:flex;gap:8px}
+ .services .merch{display:grid;grid-template-columns:32px 1fr;flex:1;padding:8px 10px;gap:6px;margin:0}
+ .services canvas{width:31px;height:31px;padding:3px}
+ .services .desc{display:contents}
+ .services .desc em,.services button{grid-column:1/-1;justify-self:start;margin:0}
+ .services .desc p{grid-column:1/-1;min-height:35px;margin:0;font-size:12px}
+ .services button{width:100%;min-height:29px;font-size:13px}
+ #campPanel:has(.services) .merch:not(.services .merch){padding-block:7px}
+}
+@media(min-width:800px) and (max-height:805px){
+ #campPanel:has(.services){padding-block:8px}
+ #campPanel:has(.services) .desc p{margin:0}
+ #campPanel:has(.services) h3{margin-block:7px}
+}
+.talents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.talents section{--tone:#ffba70;--washed:#422b2d}
+.talents section:nth-child(2){--tone:#75e6d2;--washed:#183738}
+.talents section:nth-child(3){--tone:#cba1ff;--washed:#372454}
+#camp .talents h3{color:var(--tone);text-align:center;margin:0 0 10px;font-size:17px}
+.talents h3:before,.talents h3:after{content:"◆";font-size:10px;margin-inline:10px;vertical-align:middle}
+button.node{display:grid;text-align:left;grid-template-columns:42px 1fr;gap:6px 10px;width:100%;min-height:127px;padding:10px 12px;position:relative}
+.node small{font-size:12px;color:var(--tone);font-weight:normal;margin-top:2px}
+.node .effect,.node em{grid-column:1/-1;font-weight:normal;font-size:13px;margin:0}
+.node .effect{color:#d1cde1;line-height:1.45;align-self:start}
+.node em{color:var(--tone);align-self:end}
+.node:disabled{background:#1c192c;border-color:var(--edge);box-shadow:none;color:#c9c1dc}
+.node:disabled:not(.known) canvas{opacity:.62}
+.node.known,.node:hover:enabled{background:linear-gradient(120deg,var(--washed),#211e32);border-color:var(--tone);color:white}
+.branches{position:relative;display:grid;gap:7px;margin-top:18px;padding:7px;border:1px dashed #564d69;border-radius:7px}
+.branches:before{content:'';position:absolute;bottom:100%;height:19px;left:50%;width:1px;background:var(--tone)}
+.branches button{min-height:139px}
+#camp #confirmAction .close{position:static;width:auto;padding:0 15px;min-height:40px;font-size:15px}
+#confirmAction>div{justify-content:flex-end}
+#confirmAction p{margin:18px 0}
+@media(min-width:901px) and (max-height:800px){
+ .wrap{padding:7px 0}
+ header{margin-bottom:11px}
+ footer{margin-top:13px}
+ aside section{padding:12px}
+ .profile{margin-bottom:6px}
+ .profile>canvas{width:40px}
+ .stat{margin:4px 0}
+ .gear{margin-top:6px}
+}
+@media(max-width:900px){
+ header{flex-wrap:wrap;gap:9px}
+ #bag kbd,#tree kbd{display:none}
+ #campGrid{grid-template-columns:194px 1fr}
+ .talents{gap:7px}
+ button.node{padding:7px;gap:5px;grid-template-columns:32px 1fr}
+ .node canvas{width:32px;height:32px}
+ .branches{padding:3px}
+ #campNav,.campFoot{padding:10px}
+ #campPanel,#loadout{padding:12px}
+ #hotbar button{min-height:40px}
+}
+@media(max-width:730px){
+ #camp[open]{display:block}
+ .banner{height:78px;padding-left:13px;overflow:hidden}
+ #camp .banner h2{font-size:24px}
+ .banner small{letter-spacing:0;font-size:12px}
+ #landscape{width:585px;left:auto;right:-75px}
+ .banner:before{background:linear-gradient(90deg,#12101eee 20%,transparent 80%)}
+ #campNav{position:sticky;top:-5px;z-index:1;flex-wrap:wrap}
+ #campNav button,.campFoot button{padding:5px 9px;font-size:13px;min-height:34px}
+ #campNav>div{gap:6px}
+ .funds,.funds b,#feedback,.desc p,.desc small,.line small{font-size:12px}
+ #campGrid{display:block}
+ #loadout{border-bottom:1px solid var(--edge)}
+ .portrait{display:none}
+ .numbers{grid-template-columns:repeat(4,1fr);margin:0;gap:3px;font-size:12px}
+ .numbers b{font-size:14px;margin-left:2px}
+ .vital{margin:0 0 8px}
+ .kit{display:flex;gap:5px}
+ .kit>div{flex:1;gap:3px;padding:4px}
+ .kit b{font-size:12px}
+ .kit small{display:none}
+ .kit canvas{width:22px;height:22px;padding:0}
+ .campFoot{position:sticky;bottom:-6px}
+ #campPanel{min-height:0}
+ .talents{display:block}
+ .talents section+section{margin-top:18px}
+ .branches{grid-template-columns:1fr 1fr}
+ button.node{min-height:105px}
+ .merch{gap:6px;padding:7px}
+ .merch canvas{width:32px;height:32px;padding:3px}
+ .merch button{padding:4px 7px;font-size:13px}
+ .desc em{display:block;margin:2px 0}
+ .line{flex-wrap:wrap}
+}
+@media(max-width:570px){
+ nav{width:100%;justify-content:space-between}
+ nav button{flex:auto;padding-inline:5px;font-size:13px}
+ .brand small{display:block}
+ .brand svg{width:40px}
+ #bag canvas,#tree canvas{width:18px}
+ #aimHint{font-size:12px;padding:3px;min-height:29px}
+}
+@media(max-width:372px){#bag canvas,#tree canvas,.kit canvas{display:none}}
+@media(max-height:600px){#camp[open]{display:block}.banner{height:68px}.campFoot{position:sticky;bottom:-5px}}
+@media(prefers-reduced-motion:reduce){#camp[open]{animation:none}}
