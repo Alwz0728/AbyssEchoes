@@ -77,6 +77,20 @@ test('蓄力后躲开与原地承受攻击的结果不同，熔岩落点在读�
   assert.equal(dodge.terrain[g.start],1);
   assert.equal(dodge.raid.mark,null);
 });
+test('横向走廊里首领贴身蓄力，留出的安全格不在首领脚下',()=>{
+  for(const side of [1,-1]){
+    const g=floor(1,2),b=F.boss(g);
+    const p=g.map.findIndex((v,i)=>v&&g.map[i-2]&&g.map[i-1]&&g.map[i+1]&&g.map[i+2]&&
+      !g.map[i-D.W]&&!g.map[i+D.W]&&!g.map[i-D.W-side]&&!g.map[i+D.W-side]);
+    assert(p>0);
+    g.enemies=[b];g.hero.p=p;b.p=p+side;b.alert=true;
+    g.terrain[p-side]=1;
+    A.act(g,'wait');assert.equal(g.raid.mark,p);
+    assert(F.danger(g).includes(p));assert(!F.danger(g).includes(p-side));
+    const hp=g.hero.hp;
+    A.act(g,-side);assert.equal(g.hero.hp,hp);
+  }
+});
 test('五个首领的阶段门槛生效，分裂、召唤和战利品可恢复且不能重复领取',()=>{
   for(let n=1;n<=5;n++){
     let g=floor(1,n);
