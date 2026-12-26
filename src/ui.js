@@ -178,6 +178,13 @@
     if(g.pending)Choices.show(g,decide);
     else toast(g.log[0].text);
   }
+  // 连按 Esc 时浏览器会跳过 cancel 拦截直接关闭对话框。奖励未选、营地未离开时重新打开。
+  $('choice').addEventListener('close',()=>{
+    if(g?.pending&&!$('choice').open)Choices.show(g,decide);
+  });
+  $('camp').addEventListener('close',()=>{
+    if(g?.status==='camp'&&!$('camp').open&&!document.body.classList.contains('atTitle'))inventory(2);
+  });
   $('relicBook').onclick=()=>{stopWalk();cancelAim();Choices.show(g,decide);};
   $('shoot').onclick=()=>target('shot');
   function title(game){
@@ -222,6 +229,7 @@
     $('body').append(b);
   }
   function recap() {
+    if(g.status==='camp')return inventory(2);
     const won=g.status==='won';
     popup(won?'逃离深渊':'倒在了第 '+g.floor+' 层',[
       won?'传送门在你身后合拢。'+Awakening.name(g)+'带着宝藏重见天光。':'火光渐暗。可以换一条路线，或提前饮用药剂。',

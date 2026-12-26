@@ -73,8 +73,9 @@ const Depths=(()=>{
       if(g.floor===5)hit ||= r.phase===1?y===0&&x<5:r.phase===2?x===y&&x<=4:(x+y)%2===0;
       if(hit)cells.push(p);
     });
-    // 在狭窄通道至少留一个相邻的非墙安全格。
-    const adj=[1,-1,W,-W].map(d=>center+d).filter(p=>g.map[p]);
+    // 在狭窄通道至少留一个相邻的非墙安全格。首领蓄力期间不移动，它脚下的格子不能算。
+    const chief=boss(g)?.p;
+    const adj=[1,-1,W,-W].map(d=>center+d).filter(p=>g.map[p]&&p!==chief);
     if(adj.length&&adj.every(p=>cells.includes(p)))return cells.filter(p=>p!==adj[0]);
     return cells;
   }
